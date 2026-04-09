@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course — Learning Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/print.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo"><span>L</span> Learning Dashboard</a>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">Dashboard</a>
+      <span class="sep">/</span>
+      <span id="breadcrumbName">Course</span>
+    </div>
+
+    <div class="page-header">
+      <h1 id="courseName">Loading...</h1>
+      <p id="courseDesc"></p>
+      <p id="courseLink" style="margin-top: 0.5rem;"></p>
+    </div>
+
+    <!-- Progress + Chart Row -->
+    <div class="charts-row" style="grid-template-columns: 1fr 300px;">
+      <div>
+        <div id="progressInfo" style="margin-bottom: 1rem;"></div>
+        <div class="progress-bar" id="courseProgress">
+          <div class="fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-label">
+          <span id="progressLabel">0 / 0 modules</span>
+          <span id="progressPercent">0%</span>
+        </div>
+      </div>
+      <div class="chart-card" style="padding: 1rem;">
+        <canvas id="doughnutChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Add Module -->
+    <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+      <h2 style="font-size: 1.25rem; font-weight: 600;">Modules</h2>
+      <button class="btn btn-primary btn-sm" onclick="toggleForm('addModuleForm')">+ Add Module</button>
+    </div>
+
+    <div id="addModuleForm" class="inline-form">
+      <div class="form-group">
+        <label for="moduleName">Module Name</label>
+        <input type="text" id="moduleName" placeholder="e.g. Week 3: Loops">
+      </div>
+      <div class="form-group">
+        <label for="moduleDesc">Description (optional)</label>
+        <input type="text" id="moduleDesc" placeholder="Brief description">
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="handleAddModule()">Add Module</button>
+        <button class="btn btn-secondary" onclick="toggleForm('addModuleForm')">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Module List -->
+    <div id="moduleList" class="module-list">
+      <div class="loading"><div class="spinner"></div> Loading modules...</div>
+    </div>
+
+    <!-- Print Button -->
+    <div style="margin-top: 2rem; text-align: center;" class="no-print">
+      <a href="" id="printLink" class="btn btn-secondary">Print All Notes</a>
+    </div>
+  </div>
+
+  <script src="/js/supabase.js"></script>
+  <script src="/js/course.js"></script>
+</body>
+</html>

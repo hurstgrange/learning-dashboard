@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Notes — Learning Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/print.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo"><span>L</span> Learning Dashboard</a>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="breadcrumb no-print">
+      <a href="/">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="" id="breadcrumbCourse">Course</a>
+      <span class="sep">/</span>
+      <span>Print Notes</span>
+    </div>
+
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 id="courseName">Loading...</h1>
+        <p style="color: var(--text-muted); font-size: 0.9rem;" id="printDate"></p>
+      </div>
+      <button class="btn btn-primary no-print" onclick="window.print()">Print</button>
+    </div>
+
+    <div id="printContent">
+      <div class="loading"><div class="spinner"></div> Loading notes...</div>
+    </div>
+  </div>
+
+  <script src="/js/supabase.js"></script>
+  <script>
+    async function loadPrintView() {
+      const courseId = getParam('course_id');
+      if (!courseId) { document.getElementById('printContent').innerHTML = '<p>No course specified.</p>'; return; }
+
+      const course = await getCourse(courseId);
+      document.getElementById('courseName').textContent = course.name;
+      document.getElementById('printDate').textContent = 'Printed ' + new Date().toLocaleDateString();
+      document.getElementById('breadcrumbCourse').textContent = course.name;
+      document.getElementById('breadcrumbCourse').href = '/course.html?id=' + courseId;
+      document.title = course.name + ' — Notes';
+
+      const modules = await getModules(courseId);
+      let html = '';
+
+      for (const mod of modules) {
+        const notes = await getNotes(mod.id);
+        const status = mod.is_complete ? '(Complete)' : '(In Progress)';
+
+        html += `<div style="margin-top: 2rem;">`;
+        html += `<h2 style="font-size: 1.15rem; font-weight: 600; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem;">`;
+        html += `${mod.name} <span style="color: var(--text-muted); font-weight: 400; font-size: 0.85rem;">${status}</span></h2>`;
+
+        if (notes.length === 0) {
+          html += `<p style="color: var(--text-muted); font-size: 0.9rem; padding: 0.75rem 0;">No notes yet.</p>`;
+        } else {
+          for (const note of notes) {
+            html += `<div class="note-card">`;
+            html += `<div class="note-meta">${formatDateTime(note.created_at)}</div>`;
+            html += `<div class="note-content">${escapeHtml(note.content)}</div>`;
+            html += `</div>`;
+          }
+        }
+        html += `</div>`;
+      }
+
+      if (modules.length === 0) {
+        html = '<div class="empty-state"><p>No modules in this course yet.</p></div>';
+      }
+
+      document.getElementById('printContent').innerHTML = html;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    loadPrintView();
+  </script>
+</body>
+</html>

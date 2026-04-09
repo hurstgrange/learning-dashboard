@@ -1,0 +1,39 @@
+@media print {
+  nav, .btn, .chart-card, .charts-row, form, .inline-form,
+  .form-group, .form-actions, .note-actions, .no-print { display: none !important; }
+
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .container { max-width: 100%; padding: 0; }
+
+  h1 { font-size: 18pt; margin-bottom: 0.5rem; }
+  h2 { font-size: 14pt; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+  h3 { font-size: 12pt; margin-top: 1rem; margin-bottom: 0.25rem; }
+
+  .note-card {
+    background: none;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    padding: 0.75rem 0;
+    margin-bottom: 0;
+    break-inside: avoid;
+  }
+
+  .note-card .note-meta { color: #666; }
+  .note-card .note-content { color: #000; }
+
+  .module-item {
+    background: none;
+    border: none;
+    border-bottom: 1px solid #eee;
+    padding: 0.5rem 0;
+  }
+
+  a { color: black; text-decoration: none; }
+  a::after { content: none; }
+}

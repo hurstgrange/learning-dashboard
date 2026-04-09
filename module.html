@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module — Learning Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/print.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo"><span>L</span> Learning Dashboard</a>
+    <div class="nav-links">
+      <a href="/">Dashboard</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="" id="breadcrumbCourse">Course</a>
+      <span class="sep">/</span>
+      <span id="breadcrumbModule">Module</span>
+    </div>
+
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div>
+        <h1 id="moduleName">Loading...</h1>
+        <p id="moduleDesc"></p>
+      </div>
+      <button class="btn btn-secondary" id="toggleBtn" onclick="handleToggle()">Mark Complete</button>
+    </div>
+
+    <!-- Notes Section -->
+    <div class="notes-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3>Notes & Reflections</h3>
+        <button class="btn btn-primary btn-sm" onclick="toggleForm('addNoteForm')">+ Add Note</button>
+      </div>
+
+      <div id="addNoteForm" class="inline-form">
+        <div class="form-group">
+          <label for="noteContent">Write your note</label>
+          <textarea id="noteContent" placeholder="What did you learn? What was confusing? What clicked?"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="handleAddNote()">Save Note</button>
+          <button class="btn btn-secondary" onclick="toggleForm('addNoteForm')">Cancel</button>
+        </div>
+      </div>
+
+      <div id="notesList"></div>
+    </div>
+
+    <!-- Time Tracking Section -->
+    <div class="time-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3>Time Tracked</h3>
+        <button class="btn btn-primary btn-sm" onclick="toggleForm('addTimeForm')">+ Log Time</button>
+      </div>
+
+      <div id="addTimeForm" class="inline-form">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="timeMinutes">Minutes</label>
+            <input type="number" id="timeMinutes" placeholder="30" min="1">
+          </div>
+          <div class="form-group">
+            <label for="timeDate">Date</label>
+            <input type="date" id="timeDate">
+          </div>
+          <div class="form-group">
+            <label for="timeNote">Label (optional)</label>
+            <input type="text" id="timeNote" placeholder="e.g. Watched lecture, did exercises">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="handleAddTime()">Log Time</button>
+          <button class="btn btn-secondary" onclick="toggleForm('addTimeForm')">Cancel</button>
+        </div>
+      </div>
+
+      <div id="timeList"></div>
+    </div>
+  </div>
+
+  <script src="/js/supabase.js"></script>
+  <script src="/js/module.js"></script>
+</body>
+</html>
