@@ -6,10 +6,16 @@ function toggleForm(id) {
 }
 
 async function loadDashboard() {
-  const progress = await getCourseProgress();
-  renderCourseCards(progress);
-  renderCompletionChart(progress);
-  await renderTimeChart();
+  try {
+    const progress = await getCourseProgress();
+    renderCourseCards(progress);
+    renderCompletionChart(progress);
+    await renderTimeChart();
+  } catch (err) {
+    console.error('Dashboard load error:', err);
+    document.getElementById('coursesGrid').innerHTML =
+      `<div class="empty-state"><p style="color: var(--danger);">Error loading courses: ${err.message}</p><p style="margin-top: 0.5rem; font-size: 0.85rem;">Check browser console for details. Make sure RLS is disabled on all Supabase tables.</p></div>`;
+  }
 }
 
 function renderCourseCards(courses) {
