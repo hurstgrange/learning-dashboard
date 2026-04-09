@@ -59,7 +59,7 @@ function renderDoughnut(complete, incomplete) {
       labels: ['Complete', 'Remaining'],
       datasets: [{
         data: [complete, incomplete],
-        backgroundColor: ['#22c55e', '#2a2e3a'],
+        backgroundColor: ['#22c55e', '#e2e5ea'],
         borderWidth: 0
       }]
     },
@@ -69,7 +69,7 @@ function renderDoughnut(complete, incomplete) {
       plugins: {
         legend: {
           position: 'bottom',
-          labels: { color: '#e4e4e7', boxWidth: 12, padding: 12, font: { size: 11 } }
+          labels: { color: '#1a1d27', boxWidth: 12, padding: 12, font: { size: 11 } }
         }
       }
     }

@@ -54,7 +54,7 @@ function renderCompletionChart(courses) {
         label: 'Completion %',
         data: coursesWithModules.map(c => c.percent),
         backgroundColor: coursesWithModules.map(c =>
-          c.percent === 100 ? '#22c55e' : '#6366f1'
+          c.percent === 100 ? '#22c55e' : '#4f46e5'
         ),
         borderRadius: 6,
         barThickness: 28
@@ -67,12 +67,12 @@ function renderCompletionChart(courses) {
       scales: {
         x: {
           max: 100,
-          grid: { color: '#2a2e3a' },
-          ticks: { color: '#71717a', callback: v => v + '%' }
+          grid: { color: '#e2e5ea' },
+          ticks: { color: '#6b7280', callback: v => v + '%' }
         },
         y: {
           grid: { display: false },
-          ticks: { color: '#e4e4e7', font: { size: 12 } }
+          ticks: { color: '#1a1d27', font: { size: 12 } }
         }
       },
       plugins: {
@@ -119,7 +119,7 @@ async function renderTimeChart() {
   });
 
   const sortedWeeks = Object.keys(weeks).sort();
-  const colors = ['#6366f1', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
+  const colors = ['#4f46e5', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
 
   const datasets = [...courseNames].map((name, i) => ({
     label: name,
@@ -144,18 +144,18 @@ async function renderTimeChart() {
         x: {
           stacked: true,
           grid: { display: false },
-          ticks: { color: '#71717a' }
+          ticks: { color: '#6b7280' }
         },
         y: {
           stacked: true,
-          grid: { color: '#2a2e3a' },
-          ticks: { color: '#71717a', callback: v => v + 'h' }
+          grid: { color: '#e2e5ea' },
+          ticks: { color: '#6b7280', callback: v => v + 'h' }
         }
       },
       plugins: {
         legend: {
           position: 'bottom',
-          labels: { color: '#e4e4e7', boxWidth: 12, padding: 16 }
+          labels: { color: '#1a1d27', boxWidth: 12, padding: 16 }
         },
         tooltip: {
           callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + ' hrs' }
