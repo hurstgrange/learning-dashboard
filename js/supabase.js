@@ -1,18 +1,24 @@
 // Supabase client initialization and helper functions
 
-// These will be replaced with your actual Supabase credentials
 const SUPABASE_URL = 'https://bhndbhvyiefdrfiijvxb.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJobmRiaHZ5aWVmZHJmaWlqdnhiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3NDY0NzEsImV4cCI6MjA5MTMyMjQ3MX0.laIBkZ_M4E1GbNJ5eS2XGDvYirKK6hLwqS21PvCiYDg';
 
-// Initialize the Supabase client (loaded from CDN in HTML)
-// The CDN exposes the library on window.supabase — the createClient function
-// may be at the top level or nested depending on the bundle version.
-const _sb = window.supabase;
-const createClient = _sb.createClient || _sb.default?.createClient;
-if (!createClient) {
-  throw new Error('Supabase library not found. Check CDN script tag.');
+// Initialize the Supabase client
+let supabase;
+try {
+  console.log('window.supabase:', typeof window.supabase, window.supabase);
+  supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  console.log('Supabase client initialized successfully');
+} catch (e) {
+  console.error('Failed to initialize Supabase client:', e);
+  document.addEventListener('DOMContentLoaded', () => {
+    document.body.innerHTML = '<div style="padding:2rem;color:red;">'
+      + '<h2>Supabase failed to load</h2>'
+      + '<p>Error: ' + e.message + '</p>'
+      + '<p>window.supabase is: ' + typeof window.supabase + '</p>'
+      + '<p>Try hard-refreshing with Cmd+Shift+R</p></div>';
+  });
 }
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ── Courses ──────────────────────────────────────────────
 
